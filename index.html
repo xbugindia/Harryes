@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HARRY ESPORTS</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#080611;
+color:white;
+}
+
+header{
+background:#120b20;
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #8735ff;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#bd75ff;
+}
+
+button{
+background:linear-gradient(90deg,#7525ff,#bd42ff);
+border:0;
+color:white;
+padding:11px 16px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+opacity:.8;
+}
+
+nav{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+padding:15px;
+background:#110b1b;
+}
+
+nav button{
+flex:1;
+min-width:100px;
+}
+
+.hero{
+text-align:center;
+padding:75px 15px;
+background:linear-gradient(140deg,#271047,#090611);
+}
+
+.hero h1{
+font-size:42px;
+color:#c17aff;
+margin-bottom:15px;
+}
+
+.hero p{
+color:#ddd;
+margin-bottom:20px;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:25px 15px;
+}
+
+.title{
+color:#c17aff;
+margin:25px 0 18px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:15px;
+}
+
+.card{
+background:#171023;
+border:1px solid #54277e;
+border-radius:12px;
+padding:18px;
+}
+
+.card h3{
+color:#d39aff;
+margin-bottom:12px;
+}
+
+.card p{
+color:#bbb;
+margin:9px 0;
+font-size:14px;
+}
+
+.card button{
+width:100%;
+margin-top:12px;
+}
+
+.panel{
+background:#171023;
+border:1px solid #6b32a0;
+border-radius:12px;
+padding:20px;
+margin-top:25px;
+}
+
+input,select{
+width:100%;
+padding:13px;
+margin:8px 0;
+border:1px solid #65328d;
+border-radius:7px;
+background:#090611;
+color:white;
+}
+
+.hidden{
+display:none!important;
+}
+
+.badge{
+color:#ffcf5a;
+font-weight:bold;
+}
+
+.status{
+color:#d29aff;
+margin-top:10px;
+}
+
+hr{
+border:0;
+border-top:1px solid #43245e;
+margin:15px 0;
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:#130b20;
+color:#aaa;
+margin-top:40px;
+}
+
+.small{
+font-size:12px;
+color:#999;
+}
+
+@media(max-width:600px){
+.hero h1{font-size:32px}
+header{padding:14px}
+.logo{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">👑 HARRY ESPORTS</div>
+<button onclick="openLogin()">LOGIN</button>
+</header>
+
+<nav>
+<button onclick="home()">HOME</button>
+<button onclick="showTournaments()">TOURNAMENTS</button>
+<button onclick="showProfile()">PROFILE</button>
+<button onclick="showAdmin()">ADMIN</button>
+</nav>
+
+<section class="hero" id="home">
+<h1>HARRY ESPORTS</h1>
+<p>PLAY • COMPETE • WIN</p>
+<button onclick="showTournaments()">EXPLORE MATCHES</button>
+</section>
+
+<div class="container">
+
+<!-- GAME MODES -->
+
+<h2 class="title">🎮 TOURNAMENT MODES</h2>
+
+<div class="grid">
+
+<div class="card"><h3>🔥 Battle Royale</h3></div>
+<div class="card"><h3>⚔️ Clash Squad</h3></div>
+<div class="card"><h3>🐺 Lone Wolf</h3></div>
+<div class="card"><h3>🎯 Solo</h3></div>
+<div class="card"><h3>👥 Duo</h3></div>
+<div class="card"><h3>🏆 Squad</h3></div>
+
+</div>
+
+<!-- TOURNAMENTS -->
+
+<section id="tournamentSection">
+
+<h2 class="title">🏆 AVAILABLE TOURNAMENTS</h2>
+
+<div class="grid" id="tournamentList"></div>
+
+</section>
+
+<!-- LOGIN -->
+
+<section class="panel hidden" id="loginPanel">
+
+<h2 class="title">👤 PLAYER LOGIN</h2>
+
+<input id="playerName" placeholder="Enter your name">
+
+<input id="gameName" placeholder="Free Fire Player Name">
+
+<button onclick="login()">LOGIN</button>
+
+<p id="loginMessage" class="status"></p>
+
+</section>
+
+<!-- PROFILE -->
+
+<section class="panel hidden" id="profilePanel">
+
+<h2 class="title">👤 MY PROFILE</h2>
+
+<div id="profileDetails"></div>
+
+<button onclick="logout()">LOGOUT</button>
+
+<hr>
+
+<h3>MY MATCHES</h3>
+
+<div id="myMatches"></div>
+
+</section>
+
+<!-- ADMIN LOGIN -->
+
+<section class="panel hidden" id="adminLoginPanel">
+
+<h2 class="title">👑 ADMIN LOGIN</h2>
+
+<input id="adminPassword" type="password"
+placeholder="Admin Password">
+
+<button onclick="adminLogin()">LOGIN AS ADMIN</button>
+
+<p class="small">
+Demo password: HARRY123
+</p>
+
+</section>
+
+<!-- ADMIN DASHBOARD -->
+
+<section class="panel hidden" id="adminPanel">
+
+<h2 class="title">👑 ADMIN DASHBOARD</h2>
+
+<h3>CREATE TOURNAMENT</h3>
+
+<input id="tName" placeholder="Tournament Name">
+
+<select id="tMode">
+<option>Battle Royale</option>
+<option>Clash Squad</option>
+<option>Lone Wolf</option>
+<option>Solo</option>
+<option>Duo</option>
+<option>Squad</option>
+</select>
+
+<input id="tTime" placeholder="Match Time">
+
+<input id="tSlots" type="number" placeholder="Total Slots">
+
+<button onclick="addTournament()">ADD TOURNAMENT</button>
+
+<hr>
+
+<h3>MANAGE TOURNAMENTS</h3>
+
+<div id="adminTournaments"></div>
+
+<hr>
+
+<h3>PLAYER REQUESTS</h3>
+
+<div id="adminRequests"></div>
+
+<hr>
+
+<h3>ROOM MANAGEMENT</h3>
+
+<input id="roomTournament" placeholder="Tournament ID">
+
+<input id="roomID" placeholder="Room ID">
+
+<input id="roomPass" placeholder="Room Password">
+
+<button onclick="saveRoom()">SAVE ROOM</button>
+
+<div id="roomList"></div>
+
+<hr>
+
+<h3>WINNER ANNOUNCEMENT</h3>
+
+<input id="winnerName" placeholder="Winner Player Name">
+
+<input id="winnerMatch" placeholder="Tournament Name">
+
+<button onclick="announceWinner()">ANNOUNCE WINNER</button>
+
+<div id="winnerList"></div>
+
+</section>
+
+</div>
+
+<footer>
+👑 HARRY ESPORTS
+<br><br>
+PLAY • COMPETE • WIN
+<br><br>
+<span class="small">Unofficial community tournament demo.</span>
+</footer>
+
+<script>
+
+/* DATABASE */
+
+const getData=(key,defaultValue)=>
+JSON.parse(localStorage.getItem(key)) ?? defaultValue;
+
+const saveData=(key,value)=>
+localStorage.setItem(key,JSON.stringify(value));
+
+let tournaments=getData("he_tournaments",[
+{
+id:1,
+name:"BR PRO MATCH",
+mode:"Battle Royale",
+time:"08:00 PM",
+slots:48
+},
+{
+id:2,
+name:"CS CHAMPIONSHIP",
+mode:"Clash Squad",
+time:"09:00 PM",
+slots:8
+},
+{
+id:3,
+name:"LONE WOLF BATTLE",
+mode:"Lone Wolf",
+time:"10:00 PM",
+slots:16
+},
+{
+id:4,
+name:"SOLO BATTLE",
+mode:"Solo",
+time:"11:00 AM",
+slots:48
+},
+{
+id:5,
+name:"DUO CHAMPIONSHIP",
+mode:"Duo",
+time:"02:00 PM",
+slots:24
+},
+{
+id:6,
+name:"SQUAD CHAMPIONSHIP",
+mode:"Squad",
+time:"05:00 PM",
+slots:12
+}
+]);
+
+let requests=getData("he_requests",[]);
+let rooms=getData("he_rooms",{});
+let winners=getData("he_winners",[]);
+
+let player=getData("he_player",null);
+let isAdmin=false;
+
+/* NAVIGATION */
+
+function hideAll(){
+
+[
+"loginPanel",
+"profilePanel",
+"adminLoginPanel",
+"adminPanel"
+].forEach(id=>{
+document.getElementById(id).classList.add("hidden");
+});
+
+}
+
+function home(){
+
+hideAll();
+
+document.getElementById("home").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+function showTournaments(){
+
+hideAll();
+
+document.getElementById("tournamentSection").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+function openLogin(){
+
+hideAll();
+
+document.getElementById("loginPanel").classList.remove("hidden");
+
+}
+
+function showProfile(){
+
+hideAll();
+
+if(!player){
+openLogin();
+return;
+}
+
+document.getElementById("profilePanel").classList.remove("hidden");
+
+renderProfile();
+
+}
+
+function showAdmin(){
+
+hideAll();
+
+if(isAdmin){
+document.getElementById("adminPanel").classList.remove("hidden");
+renderAdmin();
+}else{
+document.getElementById("adminLoginPanel").classList.remove("hidden");
+}
+
+}
+
+/* PLAYER LOGIN DEMO */
+
+function login(){
+
+let name=document.getElementById("playerName").value.trim();
+let game=document.getElementById("gameName").value.trim();
+
+if(!name || !game){
+alert("Please fill all fields");
+return;
+}
+
+player={name,game};
+
+saveData("he_player",player);
+
+document.getElementById("loginMessage").innerText=
+"Welcome "+name;
+
+renderTournaments();
+
+}
+
+/* LOGOUT */
+
+function logout(){
+
+player=null;
+
+localStorage.removeItem("he_player");
+
+alert("Logged out");
+
+home();
+
+}
+
+/* TOURNAMENT DISPLAY */
+
+function renderTournaments(){
+
+let html="";
+
+tournaments.forEach(t=>{
+
+let joined=requests.filter(r=>
+r.tournamentId===t.id &&
+r.status!=="REJECTED"
+).length;
+
+html+=`
+
+<div class="card">
+
+<h3>${escapeHTML(t.name)}</h3>
+
+<p>🎮 Mode: ${escapeHTML(t.mode)}</p>
+
+<p>🕒 Time: ${escapeHTML(t.time)}</p>
+
+<p>👥 Slots: ${joined}/${t.slots}</p>
+
+<p>💜 Free Demo Tournament</p>
+
+<button onclick="joinTournament(${t.id})">
+JOIN MATCH
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("tournamentList").innerHTML=
+html || "No tournaments available.";
+
+}
+
+/* JOIN MATCH */
+
+function joinTournament(id){
+
+if(!player){
+alert("Please login first!");
+openLogin();
+return;
+}
+
+let t=tournaments.find(x=>x.id===id);
+
+if(!t)return;
+
+let already=requests.some(r=>
+r.player===player.name &&
+r.tournamentId===id &&
+r.status!=="REJECTED"
+);
+
+if(already){
+alert("You already requested this tournament.");
+return;
+}
+
+let joined=requests.filter(r=>
+r.tournamentId===id &&
+r.status!=="REJECTED"
+).length;
+
+if(joined>=t.slots){
+alert("Tournament is full!");
+return;
+}
+
+requests.push({
+id:Date.now(),
+player:player.name,
+game:player.game,
+tournament:t.name,
+tournamentId:id,
+status:"PENDING"
+});
+
+saveData("he_requests",requests);
+
+alert("Join request submitted!");
+
+renderTournaments();
+
+}
+
+/* PLAYER PROFILE */
+
+function renderProfile(){
+
+document.getElementById("profileDetails").innerHTML=`
+
+<h3>${escapeHTML(player.name)}</h3>
+
+<p>Game Name: ${escapeHTML(player.game)}</p>
+
+`;
+
+let mine=requests.filter(r=>r.player===player.name);
+
+let html="";
+
+mine.forEach(r=>{
+
+html+=`
+
+<div class="card" style="margin:10px 0">
+
+<h3>${escapeHTML(r.tournament)}</h3>
+
+<p>Status: <span class="badge">
+${escapeHTML(r.status)}
+</span></p>
+
+${r.status==="APPROVED" && rooms[r.tournamentId] ? `
+
+<p>Room ID: ${escapeHTML(rooms[r.tournamentId].id)}</p>
+
+<p>Room Password: ${escapeHTML(rooms[r.tournamentId].password)}</p>
+
+`:""}
+
+</div>
+
+`;
+
+});
+
+document.getElementById("myMatches").innerHTML=
+html || "No matches joined.";
+
+}
+
+/* ADMIN LOGIN DEMO */
+
+function adminLogin(){
+
+let pass=document.getElementById("adminPassword").value;
+
+if(pass==="HARRY123"){
+
+isAdmin=true;
+
+showAdmin();
+
+renderAdmin();
+
+}else{
+
+alert("Wrong Password!");
+
+}
+
+}
+
+/* ADD TOURNAMENT */
+
+function addTournament(){
+
+let name=document.getElementById("tName").value.trim();
+let mode=document.getElementById("tMode").value;
+let time=document.getElementById("tTime").value.trim();
+let slots=Number(document.getElementById("tSlots").value);
+
+if(!name || !time || slots<1){
+alert("Enter valid tournament details");
+return;
+}
+
+tournaments.push({
+id:Date.now(),
+name,
+mode,
+time,
+slots
+});
+
+saveData("he_tournaments",tournaments);
+
+renderAdmin();
+
+alert("Tournament added!");
+
+}
+
+/* DELETE TOURNAMENT */
+
+function deleteTournament(id){
+
+if(!confirm("Delete this tournament?"))return;
+
+tournaments=tournaments.filter(t=>t.id!==id);
+
+saveData("he_tournaments",tournaments);
+
+renderAdmin();
+
+}
+
+/* APPROVAL */
+
+function approve(id){
+
+let r=requests.find(x=>x.id===id);
+
+if(!r)return;
+
+r.status="APPROVED";
+
+saveData("he_requests",requests);
+
+renderAdmin();
+
+}
+
+function reject(id){
+
+let r=requests.find(x=>x.id===id);
+
+if(!r)return;
+
+r.status="REJECTED";
+
+saveData("he_requests",requests);
+
+renderAdmin();
+
+}
+
+/* ROOM MANAGEMENT */
+
+function saveRoom(){
+
+let tournamentId=Number(
+document.getElementById("roomTournament").value
+);
+
+let id=document.getElementById("roomID").value.trim();
+
+let password=document.getElementById("roomPass").value.trim();
+
+if(!tournaments.some(t=>t.id===tournamentId)){
+alert("Invalid Tournament ID");
+return;
+}
+
+if(!id || !password){
+alert("Enter Room ID and Password");
+return;
+}
+
+rooms[tournamentId]={id,password};
+
+saveData("he_rooms",rooms);
+
+alert("Room saved!");
+
+renderAdmin();
+
+}
+
+/* WINNER ANNOUNCEMENT */
+
+function announceWinner(){
+
+let name=document.getElementById("winnerName").value.trim();
+
+let match=document.getElementById("winnerMatch").value.trim();
+
+if(!name || !match){
+alert("Fill winner details");
+return;
+}
+
+winners.push({
+name,
+match,
+date:new Date().toLocaleDateString()
+});
+
+saveData("he_winners",winners);
+
+renderAdmin();
+
+alert("Winner announced!");
+
+}
+
+/* ADMIN RENDER */
+
+function renderAdmin(){
+
+let tHtml="";
+
+tournaments.forEach(t=>{
+
+tHtml+=`
+
+<div class="card" style="margin:10px 0">
+
+<h3>${escapeHTML(t.name)}</h3>
+
+<p>ID: ${t.id}</p>
+
+<p>${escapeHTML(t.mode)}</p>
+
+<button onclick="deleteTournament(${t.id})">
+DELETE
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("adminTournaments").innerHTML=
+tHtml;
+
+let rHtml="";
+
+requests.forEach(r=>{
+
+rHtml+=`
+
+<div class="card" style="margin:10px 0">
+
+<h3>${escapeHTML(r.player)}</h3>
+
+<p>Game: ${escapeHTML(r.game)}</p>
+
+<p>Match: ${escapeHTML(r.tournament)}</p>
+
+<p>Status: ${escapeHTML(r.status)}</p>
+
+<button onclick="approve(${r.id})">
+YES / APPROVE
+</button>
+
+<button onclick="reject(${r.id})">
+REJECT
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("adminRequests").innerHTML=
+rHtml || "No requests.";
+
+let roomHtml="";
+
+Object.keys(rooms).forEach(id=>{
+
+roomHtml+=`
+
+<div class="card" style="margin:10px 0">
+
+<p>Tournament ID: ${id}</p>
+
+<p>Room ID: ${escapeHTML(rooms[id].id)}</p>
+
+<p>Room Password: ${escapeHTML(rooms[id].password)}</p>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("roomList").innerHTML=
+roomHtml || "No rooms added.";
+
+let wHtml="";
+
+winners.forEach(w=>{
+
+wHtml+=`
+
+<div class="card" style="margin:10px 0">
+
+<h3>🏆 ${escapeHTML(w.name)}</h3>
+
+<p>${escapeHTML(w.match)}</p>
+
+<p>${escapeHTML(w.date)}</p>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("winnerList").innerHTML=
+wHtml || "No winners announced.";
+
+renderTournaments();
+
+}
+
+/* BASIC HTML ESCAPING */
+
+function escapeHTML(value){
+
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
+
+}
+
+/* START */
+
+renderTournaments();
+
+</script>
+
+</body>
+</html>
